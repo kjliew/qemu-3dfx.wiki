@@ -1,5 +1,5 @@
 # Welcome to the qemu-3dfx wiki!
-## Setting Up Windows 98 SE Virtual Machine on QEMU -- Revised 6/20/2022
+## Setting Up Windows 98 SE Virtual Machine on QEMU
 The syntax of instructions are designed to be agnostic whether one uses Windows 10 or modern Linux distro and based on BASH shell environment. BASH shell is the standard console environment for most Linux. For Windows 10 users, it is highly recommended that one switches to similar BASH shell environment instead of staying with Windows 10 PowerShell or plain Command Prompt. [MSYS2](https://www.msys2.org) and [MinGW - Minimalist GNU for Windows](https://sourceforge.net/projects/mingw) provide BASH shell on Windows 10.
 
 **Requirements**:
@@ -38,27 +38,27 @@ $ ./qemu-img create -f qcow2 ../vmimgs/w98.qcw 1024M
 ```
 2. Boot from FD.IMA, FDISK/FORMAT HDD image
 ```
-$ ./qemu-system-i386 -nodefaults -rtc base=localtime display sdl \
+$ ./qemu-system-i386 -nodefaults -rtc base=localtime -display sdl \
     -M pc,accel=kvm,hpet=off,usb=off -cpu host \
-    -device VGA -device lsi -device ac97 \
+    -device VGA -device lsi -device ac97 -audio pipewire \
     -netdev user,id=net0 -device pcnet,rombar=0,netdev=net0 \
     -drive if=floppy,format=raw,file=fd.ima \
-    -drive id=win98,if=none,file=../vmimgs/w98.qcw -device scsi-hd,drive=win98 \
+    -drive id=win98,if=none,file=../vmimgs/w98.qcw -device scsi-hd,drive=win98
     -cdrom w98se.iso -boot a
 ```
 3. Copy CD content "`D:\WIN98`" to HDD "`C:\MYCD`" and apply PATCH9X
 ```
 A:\> xcopy32 /s /e D:\WIN98 C:\MYCD
-A:\> patch9x C:\MYCD
+A:\> patch9x C:\MYCD -auto -no-backup
 ```
 4. Boot from HDD and run "`SETUP /nm /pj`"
 ```
-$ ./qemu-system-i386 -nodefaults -rtc base=localtime display sdl \
+$ ./qemu-system-i386 -nodefaults -rtc base=localtime -display sdl \
     -M pc,accel=kvm,hpet=off,usb=off -cpu host \
-    -device VGA -device lsi -device ac97 \
+    -device VGA -device lsi -device ac97 -audio pipewire \
     -netdev user,id=net0 -device pcnet,rombar=0,netdev=net0 \
     -drive if=floppy,format=raw,file=fd.ima \
-    -drive id=win98,if=none,file=../vmimgs/w98.qcw -device scsi-hd,drive=win98 \
+    -drive id=win98,if=none,file=../vmimgs/w98.qcw -device scsi-hd,drive=win98
 ```
 Thanks to KVM/WHPX acceleration, from running SETUP to the Welcome to Windows 98 First Bell takes less than 10 mins on reasonably fast systems with SSD storage. With the optional additional drivers available during Phase #2 of Windows 98 Setup, the full 640x480 256-color desktop is readily available and all drivers installed. Otherwise, proceed to install all the drivers ***AFTER*** the modification to workaround KVM/WHPX reboot/shutdown. Create a 2-line `_STARTUP.BAT` in `C:\WINDOWS`.
 ```
@@ -71,9 +71,9 @@ For those who share the same OS image between Linux KVM and Windows WHPX, it is 
 
 Finally, we are in for **KVM/WHPX super-charged QEMU accelerated** Windows 98 SE virtual machine that brings modern CPU/GPU prowess to retro Windows games.
 ```
-$ ./qemu-system-i386 -nodefaults -rtc base=localtime display sdl \
+$ ./qemu-system-i386 -nodefaults -rtc base=localtime -display sdl \
     -M pc,accel=kvm,hpet=off,usb=off -cpu host \
-    -device VGA -device lsi -device ac97 \
+    -device VGA -device lsi -device ac97 -audio pipewire \
     -netdev user,id=net0 -device pcnet,rombar=0,netdev=net0 \
     -drive if=floppy,format=raw,file=fd.ima \
     -drive id=win98,if=none,file=../vmimgs/w98.qcw -device scsi-hd,drive=win98 \
