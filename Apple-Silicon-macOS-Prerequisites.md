@@ -7,24 +7,21 @@ In this cordial and delightful moment, QEMU binary package for Apple Silicon is 
 ## The Prerequisites
 For QEMU binary package to work properly on Apple Silicon macOS, the system ***MUST*** meet the following prerequisites & configuration
 
-1. Install [XQuartz](https://www.xquartz.org/index.html).
-2. Install [HomeBrew](https://brew.sh/).
-3. Verify & Match the Setup
+1. Install [HomeBrew](https://brew.sh/).
+2. Verify & Match the Setup
 ```
-$ which X
-/opt/X11/bin/X
 $ brew --prefix
 /opt/homebrew
 ```
-4. Install the bottles from brew
+3. Install the bottles from brew
 ```
-$ brew install capstone glib gettext gnutls libepoxy libgcrypt libslirp jpeg-turbo lz4 opus sdl2 zstd
+$ brew install capstone glib gettext gnutls libepoxy libpng libslirp jpeg-turbo lz4 opus pixman sdl2 zstd
 ```
 For package bundled with **DOSBox SVN** Games essentials, install additional bottles from brew
 ```
 $ brew install sdl12-compat sdl2_net sdl2_sound mt32emu
 ```
-5. Verify Apple Command Line Tools for Xcode. Example from `macOS Monterey 12.5.1`, exact `version` may differ in future.
+4. Verify Apple Command Line Tools for Xcode. Example from `macOS Monterey 12.5.1`, exact `version` may differ in future.
 ```
 $ clang --version
 Apple clang version 13.1.6 (clang-1316.0.21.2.5)
