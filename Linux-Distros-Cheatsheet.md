@@ -9,6 +9,8 @@ In the _"FREE"_ World of Linux distribution, the essence of software distributio
 For honorable _**\*Donors\***_ supporting the Project and **Games Preservation**, QEMU binary package for Linux distros offers support for specific Linux distros native packaging systems for simplicity and consistency. Instructions for installing and uninstalling are provided as followed. Require **`'sudo'` root privilege**.
 
 ### Steam Deck(tm) SteamOS / Arch Linux
+<img width="345" height="45" alt="image" src="https://github.com/user-attachments/assets/f83af8b6-42f7-4b3f-9ced-d87175ca44c3" />
+
 For **Steam Deck(tm) SteamOS**, **Arch Linux** or any downstream Linux distros based on the **Pacman packaging system**:
 1. Verify package signature integrity
 ```
@@ -47,7 +49,10 @@ $ qemu-system-i386 --version
 # pacman -Rusc qemu-3dfx
 ```
 Due to the nature of SteamOS immutable OS filesystem, Pacman packages installed into root filesystem are lost upon OTA update. **These instructions need to be repeated to restore QEMU featuring qemu-3dfx <ins>after every OTA update</ins>**.
+
 ### Ubuntu / Debian
+<img width="321" height="45" alt="image" src="https://github.com/user-attachments/assets/c8f8ea26-662f-4877-bb9e-853e3c202c94" />
+
 For **Ubuntu**, **Debian** or any downstream Linux distros based on the **Debian APT packaging system**:
 1. Sync and update apt repo and file database.
 ```
