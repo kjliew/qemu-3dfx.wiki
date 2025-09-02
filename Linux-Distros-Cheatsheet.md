@@ -3,41 +3,46 @@
 Tampering with immutable OS root filesystem may carry risks of **"bricking"** a device, such as **Steam Deck(tm)**.
 <br><br>IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.<br><br>
 May contain _**STRONG**_ language in purveying ideas of thought. _**\*READERS DISCRETION ADVISED\***_
-## The Wonderwand of Linux _"FREE"_ World
+## The Wonderwand 🪄of Linux _"FREE"_ World
 In the _"FREE"_ World of Linux distribution, the essence of software distribution was simply _"$ configure && make"_ and the story could have ended there. Everyone should have rejoiced for being _"FREE"_. Unfortunate but TRUE, such simple source-based distribution may be deemed as daunting and gatekeeping into the Wonderful World of FOSS. Hence, Darkness befell for the Red _"Horned"_-Hat in proselytizing RPM packaging, followed by _"Cunning"_-nical Ubuntu/Debian APT packaging and the Arch-_"Angel"_ concise Pacman packaging. In a nutshell, distributing software in such a way agnostic to Linux distros had become challenging. However, commercials loved it, as the _"FREE"_ will of FOSS was bended into Elixir of Wealth.
 ## QEMU Binary Package for Linux Distros
 For honorable _**\*Donors\***_ supporting the Project and **Games Preservation**, QEMU binary package for Linux distros offers support for specific Linux distros native packaging systems for simplicity and consistency. Instructions for installing and uninstalling are provided as followed. Require **`'sudo'` root privilege**.
 
-### Steam Deck(tm) SteamOS
+### Steam Deck(tm) SteamOS / Arch Linux
 For **Steam Deck(tm) SteamOS**, **Arch Linux** or any downstream Linux distros based on the **Pacman packaging system**:
-1. (**SteamOS-only**) Sync and fully updated for release branch
+1. Verify package signature integrity
+```
+$ /home/deck/Downloads/qemu-3dfx-10.0.0.g161c165-1-x86_64-arch.run
+..package sign verification OK
+```
+2. (**SteamOS-only**) Sync and fully updated for release branch
 ```
 $ steamos-select-branch rel
 $ steamos-update check
 $ steamos-update
 ```
-2. (**SteamOS-only**) Enable write-access to SteamOS root filesystem
+3. (**SteamOS-only**) Enable write-access to SteamOS root filesystem
 ```
 $ sudo steamos-chroot --partset self --allow-self --no-overlay
 # steamos-readonly disable
 # mount /home
 ```
-3. Install Pacman package
+4. Install Pacman package in **`'.run'`** wrapper
 ```
-# pacman -U /home/deck/Downloads/qemu-3dfx-10.0.0.g161c165-1-x86_64.pkg.tar.zst
+# /home/deck/Downloads/qemu-3dfx-10.0.0.g161c165-1-x86_64-arch.run
 ```
-4. (**SteamOS-only**) Reverse step #2 to Re-enable SteamOS read-only root filesystem
+5. (**SteamOS-only**) Reverse step #3 to Re-enable SteamOS read-only root filesystem
 ```
 # umount /home
 # steamos-readonly enable
 # exit
 ```
-5. Verify the installed QEMU featuring qemu-3dfx
+6. Verify the installed QEMU featuring qemu-3dfx
 ```
 $ qemu-system-i386 --version
 ```
-6. Uninstall Pacman package
-<br>Repeat step #2 and #4 replacing #3 in between with:
+7. Uninstall Pacman package
+<br>Repeat step #2, #3 and #5 replacing #4 in between with:
 ```
 # pacman -Rusc qemu-3dfx
 ```
@@ -54,6 +59,7 @@ $ sudo apt-file update
 2. Verify package signature integrity
 ```
 $ ./qemu-9.2.0-3dfx-e5562fa-ubn22.04.run
+..package sign verification OK
 ```
 3. Install package
 ```
@@ -70,7 +76,7 @@ As far as **Games Preservation** is concerned, QEMU featuring qemu-3dfx delivers
 
 What a JOKE to be with modern Linux while being clueless about an awesome Retro Gaming experience made possible through Linux KVM...🤣 Have FUNs🤣..!
 
-> The whole "super accurate LLE", "cycle-accurate" etc. in PCem/86Box for playing Windows games seems to be some fanatic artifacts out of lacking the know-how to "virtualize" and embrace GPU acceleration. It is stupid and need to die.
+> The whole "super accurate LLE", "cycle-accurate" etc. in PCem/86Box for playing Windows games seems to be some fanatic artifacts out of lacking the know-hows to "virtualize" and embrace GPU acceleration. It is stupid and need to die.
 >
 > I have no idea who came up with the *Accuracy \*BS\** garbage for playing Windows game. It is completely nonsense and nonexistent. Please do NOT introduce that mind-fart into PC emulation for playing Windows games.
 ## Reference
