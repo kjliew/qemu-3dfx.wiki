@@ -13,15 +13,7 @@ For QEMU binary package to work properly on Apple Silicon macOS, the system ***M
 $ brew --prefix
 /opt/homebrew
 ```
-3. Install the bottles from brew
-```
-$ brew install capstone glib gettext gnutls libepoxy libpng libslirp jpeg-turbo lz4 opus pixman sdl2 zstd
-```
-For package bundled with **DOSBox SVN** Games essentials, install additional bottles from brew
-```
-$ brew install sdl12-compat sdl2_net sdl2_sound mt32emu
-```
-4. Verify Apple Command Line Tools for Xcode. Example from `macOS Monterey 12.5.1`, exact `version` may differ in future.
+3. Verify Apple Command Line Tools for Xcode. Example from `macOS Monterey 12.5.1`, exact `version` may differ in future.
 ```
 $ clang --version
 Apple clang version 13.1.6 (clang-1316.0.21.2.5)
@@ -30,15 +22,22 @@ Thread model: posix
 InstalledDir: /Library/Developer/CommandLineTools/usr/bin
 ```
 ## Installing QEMU
-Install by untar QEMU binary package, **`'sudo'`** may be required. Exact `version` and `commit id` may differ in future.
+Verify package signature integrity.  Exact `version` and `commit id` may differ in future. Additional bottles may be installed from **`'brew'`** to meet package dependencies.
 ```
-$ sudo tar xf qemu-7.1.0-3dfx-dae79bb-darwin-arm64.tar.zst -C / 2>/dev/null
-$ cd `brew --prefix`/sign
-$ bash ./qemu.sign
+$ bash ./qemu-7.1.0-3dfx-dae79bb-darwin-arm64.run
+..package sign verification OK
 ```
-Verify the installed & signed QEMU
+Install QEMU binary package, **require `'sudo'` privilege.**
+```
+$ sudo bash ./qemu-7.1.0-3dfx-dae79bb-darwin-arm64.run
+```
+Verify the installed and signed QEMU featuring qemu-3dfx.
 ```
 $ qemu-system-i386 --version
+```
+Uninstall QEMU binary package.
+```
+$ sudo bash ./qemu-7.1.0-3dfx-dae79bb-darwin-arm64.run --purge
 ```
 ## QEMU CPU Invocation Option
 The software libraries in QEMU VM Addons (since commit [`5112b64`](https://github.com/kjliew/qemu-3dfx/commit/5112b64c60d79fdcef81e9da0bee561a9a2677b8)) are optimized for modern x86 SIMD instruction sets through vectorizing code generation compilers options **`'-march=x86-64-v2 -mtune=generic'`**. There is no reason not to take advantages of such capabilities. For Intel/AMD CPUs with KVM/WHPX acceleration, the **`'x86-64-v2'`** architecture level is given for any CPUs in the last 7 years. Apple Silicon does not support x86 virtualization and QEMU TCG default CPU options is good up to SSE2. The following CPU invocation option is required for QEMU TCG to enable **`'x86-64-v2'`** architecture level for CPU emulation.
