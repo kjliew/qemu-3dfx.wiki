@@ -22,7 +22,7 @@ Thread model: posix
 InstalledDir: /Library/Developer/CommandLineTools/usr/bin
 ```
 ## Installing QEMU
-Verify package signature integrity.  Exact `version` and `commit id` may differ in future. Additional bottles may be installed from **`'brew'`** to meet package dependencies.
+Verify package signature integrity.  Exact `version` and `commit id` may differ in future. Additional bottles may be poured from **`'brew'`** to meet package dependencies.
 ```
 $ bash ./qemu-7.1.0-3dfx-dae79bb-darwin-arm64.run
 ..package sign verification OK
