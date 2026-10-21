@@ -26,6 +26,7 @@ Verify package signature integrity.  Exact `version` and `commit id` may differ 
 ```
 $ bash ./qemu-7.1.0-3dfx-dae79bb-darwin-arm64.run
 ..package sign verification OK
+==> Auto-updating Homebrew...
 ==> Would install 2 formulae:
 qemu/addons/spice-server   0.16.0_2
 qemu/addons/virglrenderer  1.3.0
