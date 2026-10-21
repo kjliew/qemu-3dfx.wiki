@@ -26,6 +26,9 @@ Verify package signature integrity.  Exact `version` and `commit id` may differ 
 ```
 $ bash ./qemu-7.1.0-3dfx-dae79bb-darwin-arm64.run
 ..package sign verification OK
+==> Would install 2 formulae:
+qemu/addons/spice-server   0.16.0_2
+qemu/addons/virglrenderer  1.3.0
 ```
 Install QEMU binary package, **require `'sudo'` privilege.**
 ```
@@ -38,6 +41,7 @@ $ qemu-system-i386 --version
 Uninstall QEMU binary package.
 ```
 $ sudo bash ./qemu-7.1.0-3dfx-dae79bb-darwin-arm64.run --purge
+$ brew untap qemu/addons
 ```
 ## QEMU CPU Invocation Option
 The software libraries in QEMU VM Addons (since commit [`5112b64`](https://github.com/kjliew/qemu-3dfx/commit/5112b64c60d79fdcef81e9da0bee561a9a2677b8)) are optimized for modern x86 SIMD instruction sets through vectorizing code generation compilers options **`'-march=x86-64-v2 -mtune=generic'`**. There is no reason not to take advantages of such capabilities. For Intel/AMD CPUs with KVM/WHPX acceleration, the **`'x86-64-v2'`** architecture level is given for any CPUs in the last 7 years. Apple Silicon does not support x86 virtualization and QEMU TCG default CPU options is good up to SSE2. The following CPU invocation option is required for QEMU TCG to enable **`'x86-64-v2'`** architecture level for CPU emulation.
